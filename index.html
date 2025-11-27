@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twilight Court - The Game</title>
+    <style>
+        @font-face {
+            font-family: 'PixelFont';
+            src: url('data:font/woff2;base64,d09GMgABAAAAAAnMAAsAAAAAFBgAAAmGAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqDAIEICwYAATYCJAMsBCAFgkoHIBuGDAeD/H4/V6/s729v33ZmMwpA/32T3t/e3f/d1933w7/fB/32C3+iAiO0yAAGg/S4g4k/Y+I/4oAo+2+4d5y3A8C6BCwApJAEg4qK+0K1C6nSoV3F/q20FGyqK1+4f134B8L/Hl913AOkR+QJtL9Sqp+VZZ83r/+7+53z23p82BCMAz/bN/t5v3vvft7v9/X+3v29vfn653d3v858vL3/91X//7vb29//5T4CgAJgGAlABCoAAQEAASqgACQAALAaABU4EwAGBwAGBwAAgAhACAACgAEAEiAAEwAMAHBwAEQATAAQAegAEAGwAEAGIAEwAKAEQAagAEAGAAQAAAAAAQAAAAACAACgAAQAAIAAgACgAAAAAAFAADgAwAAUACwAIAAAAAAAACAAHACoAAAAsgEIAKACoAAAAMgIAAAAEgEIAAACgAIAAsACgAIAAgAAAAAADQAKAEIAEAAMAAYAAgCgAKAAgAAQAAAAQAAQAKAAoADAAIAAAACAAIAAEAAYACgAIAAAAAAAAgAAAIAAgAAQAAYAAQAAAAAAIAAgAAAIAAAIAADAAIAAAgAIAAAAAAAAgACgACgACgAKgAIAADgAAAAAADgACgAKAACgAIAAAAAAAAgACgAIAAsACgACAAAQAAAAAAAAAAAAAACgACgACAAIAAAAAACAAIAAAAAAIAAAgAAAAAAAAACAAAAAgACgACAAAAAIAAAAAAIAAgAAAAAAAAACAAIAAAAAAAIAAAAAAAIAAgAAQACgAIAAAAAAAAgAAAAAIAAAAAAAIAAAgACgAIAAgAAAAAAAAACgACgAIAAgAAAAAAAIAAAAAAIAAgAAQACgAAAAAIAAAAAAAAgACgACgAIAAsACgAIAAAAAACAAAAAIAAAAAAIAAAAAAgAAAAAIAAgACgACgAKgAIAAAgAAQACgAIAAAAAAIAAAAAAIAAAAAAAgAIAAgACgAIAAAAAACAAAAAAAgACAAIAAAAAAAIAAAAAAIAAAgAAAAAAAAACAAAAAIAAgACgAIAAsACgAIAAgACAAAAAAIAAAAAAIAAAAAAIAAAAAACAAAAAgAAQACgAIAAAAAAAIAAAAAAIAAgACgACAAAAAAIAAAAAAAIAAAAAAIAAAAAAIAAAAAAIAAAAAAgACAAIAAgACgACgAKgAIAAAAAACAAIAAAAAAIAAgAAAAAAAIAAgACgACAAIAAAAAACAAAAAIAAAAAAIAAgAAQACgAIAAsACgAIAAgAAAAAAAAACAAIAAAAAAAIAAAAAAIAAgAAQAAgACgAAAAAIAAAAAAIAAAAAACgAIAAgACgAKgAAAAAAAIAAAAAAAAAgACAAIAAgACgAIAAsACgAAAAAAAIAAAAAAAIAAgAAAAAIAAAAAACAAAAAAAAAAAAAAACAAAAAIAAAAAACAAIAAAAAAAIAAAAAACgAAAAAIAAAAAAgAAAAAAAAACgAAAAAIAAAAAACAAIAAAAAACgAAAAAAAAAAAAAAAIAAAAAAIAAAgAIAAAAAAAAAgACAAAAAAAgAAAAACAAIAAAAAAAIAAAAAAAIAAAAAACgAAAAAAAIAAAAAACAAAAAAAgAAAAACAAIAAAAAAAIAAAAAAIAAgACgACgAKgAAAAAAAIAAgACgAAAAAIAAgAAAAAIAAgAAQACgACgAKAAoACgAIAAAAAAAIAAgACgACgAIAAgAAAAAAAIAAAAAAgACgACAAIAAgAAAAAIAAAgACgAIAAAAAAAIAAAAAACAAIAAgAAAAAAAAACgACAAAAAAAIAAAAAAgACgACgAKAAqAAAAAAAAAIAAAAAAgAAAAAIAAAAAACAAIAAgAAAAAAAAACAAAAAAAgAAAAACAAIAAgACgACgACgAKAAoAigAkAFQAygAmAEAAOgBMAAQACgBEAGgAUABYAFgAYABgAGgAYAB4AIgAYACIAIAAWABQAEgAQAAwACAAGAAQABgAGAAQABgAGAAQABAAkAFAAUgBUAFoAYABiAGYAZAB6AIgAYgBkAHoAigCkAGIAZAB6AIoApAByAIoApADKAJIApABiAGQAUABIAEAAKAAkAAQABAAEAAQABAAEAAQABAAEACQAUgBMAFAAWABgAGgAcAB4AIAAiACQAJgAoACoALAAsACwALAAsACwALAAsACwALAAsACwALAAoACgAJgAkACIAIgAgACAAIAAgACAAIAAgACAAIAAgACAAHgAcABoAGAAWAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAQABAAEAAQABAAEAAQABAAEAAQAAAAAAAAAAAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAQABAAEAAQABAAEAAQABAAEAAAAAAAAAAAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAQABAAEAAQABAAEAAQABAAEAAAAAAAAAAAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAQABAAEAAQABAAEAAQABAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAKAAgACAAIAAAAAAAAAAgAAAAAIAAAAAAgACAAAAAIAAAAAAgAAAAAIAAAAAACAAIAAAAAAAIAAAgAAAAAIAAgAAAAAIAAgAAQAAAAAAIAAgAAAAAIAAgAAAAAIAAgAAAAACAAAAAIAAgAAAAAIAAgAAAAAAIAAAAAAAAAAIAAAAAAgACAAAAAAIAAgAAAAACAAAAAIAAAAAAIAAgACAAIAAgAAAAAAAIAAgAAAAAIAAgAAAAAIAAgACAAIAAAAAAgAAAAAIAAAAAACAAAAAAIAAgAAAAACAAIAAAAAAgACAAAAAIAAAgACAAIAAAAAAIAAgAAAAACAAAAAAIAAgAAAAACAAAAAAAAAAIAAgAAAAACAAIAAAACAAIAAAAAAIAAgAAQACgACgAKAAoAigCSAKQAygDiAO4A/gIBA/4f+f8v/X+f/1/n/5//f/7/f/7/ffz/+gACwAXAB4AWAA+AFwAZAB4ALAA9AB4AOgBOAEwARABaAEwAUgBQAFoAZABKAFIAXABaAEwAUgBYAFIAVABaAGQAcgBsAGQAcgBkAHIAVgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+AEwAWgBOAFIAWgA+-') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+        }
+        body {
+            background-color: #0c0a14;
+            color: #fff;
+            font-family: 'PixelFont', monospace;
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        canvas {
+            border: 2px solid #a855f7;
+            background-color: #000;
+        }
+        #ui-layer {
+            position: absolute;
+            width: 800px;
+            height: 640px;
+            pointer-events: none;
+        }
+        .ui-box {
+            position: absolute;
+            background-color: rgba(12, 10, 20, 0.9);
+            border: 2px solid #d8b4fe;
+            color: #fff;
+            padding: 15px;
+            box-shadow: 0 0 10px #a855f7;
+            font-size: 24px;
+            line-height: 1.4;
+        }
+        #dialogue-box {
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            min-height: 120px;
+            display: none;
+        }
+        #combat-menu {
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            display: none;
+        }
+        #combat-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        #combat-menu li {
+            padding: 5px;
+            cursor: pointer;
+        }
+        #combat-menu li.selected {
+            background-color: #a855f7;
+        }
+        .battle-hud {
+            position: absolute;
+            width: 250px;
+            padding: 10px;
+            display: none;
+        }
+        #player-hud {
+            top: 20px;
+            left: 20px;
+        }
+        #enemy-hud {
+            top: 20px;
+            right: 20px;
+        }
+        #battle-log {
+            bottom: 160px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            text-align: center;
+            background: none;
+            border: none;
+            box-shadow: none;
+            font-size: 28px;
+            display: none;
+        }
+        #game-over-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            color: #ff4141;
+            font-size: 64px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="position: relative;">
+        <canvas id="game-canvas" width="800" height="640"></canvas>
+        <div id="ui-layer">
+            <div id="dialogue-box" class="ui-box">
+                <p id="dialogue-text"></p>
+            </div>
+            <div id="combat-menu" class="ui-box">
+                <ul>
+                    <li id="attack-option" class="selected">Attack</li>
+                    <li id="flee-option">Flee</li>
+                </ul>
+            </div>
+            <div id="player-hud" class="ui-box battle-hud">
+                <p>Hero</p>
+                <p>HP: <span id="player-hp">100</span> / 100</p>
+            </div>
+            <div id="enemy-hud" class="ui-box battle-hud">
+                <p>Gloomfang</p>
+                <p>HP: <span id="enemy-hp">50</span> / 50</p>
+            </div>
+             <div id="battle-log" class="ui-box"></div>
+        </div>
+        <div id="game-over-screen">
+            <div>
+                <p>YOU DIED</p>
+                <p style="font-size: 24px; color: #fff;">Refresh to try again.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    // --- Asset Loading ---
+    const TILE_SIZE = 32;
+    const assets = {};
+    let assetsLoaded = 0;
+    const assetSources = {
+        player: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAzUExURQAAAP8A//8AAAD/AAAA/wD/AP//AAAA/////wAAAP8AAP8A/wAAAP8A////AP8A////AP+I/4T9kAUk3jQAAAAQdFJOU////////////////wBTT0i7AAAACXBIWXMAAA7DAAAOwwHHb6hkAAABAElEQVQ4T22S2w6DMAxFLRTQ5v//2kY6wMDy8sE43QBCSJsB+wBCUu9hQOQ9+2QcQeAnbA4lXQkRwf+YkE2A4mMcYqBpsR/8E2tUFXgD/2A04b3j9B6YCTzKk02QGvAAYBGgPGEddQ1pDJAJ5AKfA3YAmgI8yE4E4I5o8z8R/gDIFvYvAMiCg3kGDA5A/gGzC8YAx/qEGIiWwCxC2MPD4/3AFgC3wU4APwE2A2wBw1P4BshvGAlv+eM7kQJbA7gKkC3yYwB4B8gN2A/wA2A/wI+AOwAagxYAdgC4A8QYcB4h3gCsA5QCLAvwF2AewB/BdgBzA8Qc8AtoA/AeoK+AqgLwD2A3QAeAdwI8AMQL8AOQN8AmQJGA7QP2ApwI+AbgG/A9Q3oBqAj4A6AewGqBmwBOA/wbwA2A2YArAVoA6APQAiA3QAiAjQCsAvgF2A/QL2A5wA2AOwB4AXgG8A7QDuA2wA6AOYMKA/QDCA+QBsA/4G6A2wB3AKoK2AGwBeAvQAqAjwA/gXwA2AOwI8A6wAWAQoBPgI8APgL0AfgKkB+gKoC1gKkBWgKsBNgJkATgBMBjgD8AbgA8A7AMsA8wDqAOwCWAgwA9AEkBHICkQGIAMgEyAZkAqQBKAKYBSgKMA9QD/ADwBfAFwBPAA4ADgAOAAoAigAqAHEAcgB5AJIAnQD5ACwF8R8I9EAnikAAAAASUVORK5CYII=',
+        npc: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAvUExURQAAAODg4P8AAP/9/f///wAAAAD/AAAA/wAAAP//AP/+//8A/wD/AP/++/8AHnN0bQAAABDdFJOU////////////////wA9JmGFAAAACXBIWXMAAA7DAAAOwwHHb6hkAAABA0lEQVQ4T42S2a6DMAxFAXAJLXv/K9sQyYm18fJ+wAmEgkI4+gBCtjt5QJ77d0YwRMD+Q2F6uBwXv3/bUAD/I2GDAcwQhH/h7iXgBvwB42u6/gLTAWdyLNNkArwAGAdoN4z1aAOkA8gAfhvYANAE8CE7E4I5o8z8h/gDYFbYuwLggoZ5BxQcQP8BsgnGAzL+oQYSS2AXIGxh5Pz/PwOwBeArkB+AUwAnANfUvANkF4wFbPzjO5ECWwO4CpAt8mMAGAfIDdAP8AOgP8GPAF0BmoA0AWgDkGFAOIJ4BbAGYAlAvwA7APsBfAVYBZh+IMeA0wA+AesK+AqgLwA+AdoBuA7gJ4AZAG8AOQN8AmQL+A6QP2ApwY+AbgA/A9Q3oBqAj4A6AOwGqBNgB8A/BfgB0AyYK7AUoA5AHoAkANYApARoBWAqwF+AnQL2A5wA2AOgD0A+AZ4AtAO4DbADoA5Aw4D9ANID5AGwD/AvgO0AewClClgBsAfgL0AagI8AP4L4AdAPYAeAPYC7AGYBGgE+AjwA+AfgL6A+QLUB6gqsBSgq0BWgqsBNgJkATgBMBjgD8AbgA8A7AMsA8wDqAOwCWAgwA9AEkBHICkQGIAMgEyAZkAqQBKAKYBSgKMA9QD/ADwBfAFwBPAA4ADgAOAAoAigAqAHEAcgB5AJIAnQD5AP/eA/oFkYlMAAAAAElFTkSuQmCC',
+        enemy: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAtUExURQAAAP8AAP/+//8A//8AAAD/AAAA/wAAAP//AP8AAP//AP/+//+e+JcA/wB92LIAAAAPdFJOU////////////////wBcAnpCAAAACXBIWXMAAA7DAAAOwwHHb6hkAAABAElEQVQ4T4WS2a6DMAxFBfEBt+b//2lHFKxM+/I4H3SCQkg42QcsQ0htvYcw67l/EwRBvLAnmFquCA7/Y0I2A4qPcUDRtP2Nf2GtasA78AONI7w/6D0wFniSJ5sgNeAAYBGgPGEddQ1pDJAJ5AKfA3YAmgI8yE4E4I5o8z8R/gDIFvYvAMiCg3kGDA5A/gGzC8YAx/qEGIiWwCxC2MPD4/3AFgC3wU4APwE2A2wBw1P4BshvGAlv+eM7kQJbA7gKkC3yYwB4B8gN2A/wA2A/wI+AOwAagxYAdgC4A8QYcB4h3gCsA5QCLAvwF2AewB/BdgBzA8Qc8AtoA/AeoK+AqgLwD2A3QAeAdwI8AMQL8AOQN8AmQJGA7QP2ApwI+AbgG/A9Q3oBqAj4A6AewGqBmwBOA/wbwA2A2YArAVoA6APQAiA3QAiAjQCsAvgF2A/QL2A5wA2AOwB4AXgG8A7QDuA2wA6AOYMKA/QDCA+QBsA/4G6A2wB3AKoK2AGwBeAvQAqAjwA/gXwA2AOwI8A6wAWAQoBPgI8APgL0AfgKkB+gKoC1gKkBWgKsBNgJkATgBMBjgD8AbgA8A7AMsA8wDqAOwCWAgwA9AEkBHICkQGIAMgEyAZkAqQBKAKYBSgKMA9QD/ADwBfAFwBPAA4ADgAOAAoAigAqAHEAcgB5AJIAnQD5AKQfA+8FFe0VAAAAAElFTkSuQmCC',
+        tiles: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAgCAMAAAD32QxTAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJUExURQAAAD4+Ph8fHx204wIAAAACdFJOU/8A5/sE/qkAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC0SURBVDhPrdKxCsAwDEPRbB3v/U87pWzM4A+L9wQuSUl+aGKa0l06n0mNstY53k+p9riH/U+1t1d5v69pL2v1l/V6v/fS+p5r/e7s+t5o/Z7o/V5r/S7p/f5u/e5q/R7s/V5v/e5t/d5v/R7w/T7w/V5w/c5w/V5x/c5x/a5z/a5z/a5z/T7w/T7w/V5w/V5w/e5w/T7w/b7x/b7x/b7x/V7w/a7p/a7p/f5u/b7x/e7p/b7x/a7p/e5w/+K/A2g8AQE4kKKEAAAAAElFTkSuQmCC'
+    };
+    
+    function loadAssets() {
+        let loadedCount = 0;
+        const totalAssets = Object.keys(assetSources).length;
+        for (const key in assetSources) {
+            assets[key] = new Image();
+            assets[key].src = assetSources[key];
+            assets[key].onload = () => {
+                loadedCount++;
+                if (loadedCount === totalAssets) {
+                    init();
+                }
+            };
+        }
+    }
+
+    // --- Game State & UI Elements ---
+    let gameState = 'map'; // map, dialogue, combat, gameover
+    const dialogueBox = document.getElementById('dialogue-box');
+    const dialogueText = document.getElementById('dialogue-text');
+    const combatMenu = document.getElementById('combat-menu');
+    const playerHUD = document.getElementById('player-hud');
+    const enemyHUD = document.getElementById('enemy-hud');
+    const battleLog = document.getElementById('battle-log');
+    const playerHP_El = document.getElementById('player-hp');
+    const enemyHP_El = document.getElementById('enemy-hp');
+    const gameOverScreen = document.getElementById('game-over-screen');
+
+    // --- Game Objects ---
+    const player = { x: 5, y: 5, hp: 100, maxHp: 100 };
+    const npcs = [
+        { x: 10, y: 3, dialogue: [
+            "Sun-Templar: Another mortal insect scurries at our gate. Speak your purpose.",
+            "You: I am of the Ashen Vanguard. I bring grave news of the Unseelie.",
+            "Sun-Templar: The Unseelie are savages, but predictable. It is the encroaching Twilight Court you should truly fear... they corrupt all they touch.",
+            "Sun-Templar: Now be gone. We have no time for mortal affairs."
+        ] }
+    ];
+    const enemy = { hp: 50, maxHp: 50 };
+    let combatState = {};
+    const keys = {};
+
+    // --- Map Data ---
+    // 0: path, 1: grass, 2: fey-grass (danger), 3: tree (collision)
+    const mapData = [
+        [3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],
+        [3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3],
+        [3,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,3],
+        [3,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,3],
+        [3,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,3,3,3,1,1,1,1,1,3],
+        [3,1,1,0,1,1,1,1,1,1,0,1,1,1,1,3,1,1,1,1,1,1,1,1,3],
+        [3,1,1,0,1,1,3,1,1,1,0,1,1,1,1,3,1,1,1,1,1,1,1,1,3],
+        [3,1,1,0,1,1,3,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,3],
+        [3,1,1,0,1,1,3,1,1,1,1,1,1,1,2,2,2,2,2,1,1,1,1,1,3],
+        [3,1,1,0,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,1,1,1,3],
+        [3,1,1,0,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,3],
+        [3,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,3],
+        [3,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,3],
+        [3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3],
+        [3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3],
+        [3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3],
+        [3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3],
+        [3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3],
+        [3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3],
+        [3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],
+    ];
+
+    // --- Drawing Functions ---
+    function drawMap() {
+        for (let y = 0; y < mapData.length; y++) {
+            for (let x = 0; x < mapData[y].length; x++) {
+                const tileId = mapData[y][x];
+                ctx.drawImage(assets.tiles, tileId * TILE_SIZE, 0, TILE_SIZE, TILE_SIZE, x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+            }
+        }
+    }
+
+    function drawObjects() {
+        ctx.drawImage(assets.player, player.x * TILE_SIZE, player.y * TILE_SIZE);
+        npcs.forEach(npc => {
+            ctx.drawImage(assets.npc, npc.x * TILE_SIZE, npc.y * TILE_SIZE);
+        });
+    }
+
+    // --- Dialogue System ---
+    let currentDialogue = [];
+    let dialogueIndex = 0;
+
+    function showDialogue(dialogueLines) {
+        gameState = 'dialogue';
+        currentDialogue = dialogueLines;
+        dialogueIndex = 0;
+        dialogueText.textContent = currentDialogue[dialogueIndex];
+        dialogueBox.style.display = 'block';
+    }
+
+    function advanceDialogue() {
+        dialogueIndex++;
+        if (dialogueIndex >= currentDialogue.length) {
+            hideDialogue();
+        } else {
+            dialogueText.textContent = currentDialogue[dialogueIndex];
+        }
+    }
+
+    function hideDialogue() {
+        gameState = 'map';
+        dialogueBox.style.display = 'none';
+    }
+
+    // --- Combat System ---
+    function startCombat() {
+        gameState = 'combat';
+        player.hp = Math.min(player.hp, player.maxHp); // Reset HP if it went over for some reason
+        enemy.hp = enemy.maxHp;
+
+        combatState = {
+            turn: 'player',
+            menuIndex: 0,
+            options: ['Attack', 'Flee'],
+            message: 'An Unseelie Gloomfang appears!'
+        };
+
+        updateCombatUI();
+        combatMenu.style.display = 'block';
+        playerHUD.style.display = 'block';
+        enemyHUD.style.display = 'block';
+        battleLog.style.display = 'block';
+    }
+    
+    function updateCombatUI() {
+        playerHP_El.textContent = player.hp;
+        enemyHP_El.textContent = enemy.hp;
+        battleLog.textContent = combatState.message;
+
+        document.getElementById('attack-option').classList.toggle('selected', combatState.menuIndex === 0);
+        document.getElementById('flee-option').classList.toggle('selected', combatState.menuIndex === 1);
+    }
+    
+    function playerTurn(action) {
+        if (combatState.turn !== 'player') return;
+
+        if (action === 'Attack') {
+            const damage = Math.floor(Math.random() * 10) + 15; // 15-24 damage
+            enemy.hp = Math.max(0, enemy.hp - damage);
+            combatState.message = `You attack for ${damage} damage!`;
+        } else if (action === 'Flee') {
+            if (Math.random() > 0.5) {
+                combatState.message = 'You successfully escaped!';
+                endCombat(true);
+                return;
+            } else {
+                combatState.message = 'You failed to escape!';
+            }
+        }
+        
+        updateCombatUI();
+        if (enemy.hp <= 0) {
+            combatState.message = 'You defeated the Gloomfang!';
+            endCombat(true);
+        } else {
+            combatState.turn = 'enemy';
+            setTimeout(enemyTurn, 1000);
+        }
+    }
+
+    function enemyTurn() {
+        if (combatState.turn !== 'enemy') return;
+
+        const damage = Math.floor(Math.random() * 8) + 10; // 10-17 damage
+        player.hp = Math.max(0, player.hp - damage);
+        combatState.message = `Gloomfang attacks for ${damage} damage!`;
+        
+        updateCombatUI();
+        if (player.hp <= 0) {
+            combatState.message = 'You have been defeated...';
+            endCombat(false);
+        } else {
+            combatState.turn = 'player';
+        }
+    }
+
+    function endCombat(isVictory) {
+        setTimeout(() => {
+            if (!isVictory && player.hp <= 0) {
+                gameState = 'gameover';
+                gameOverScreen.style.display = 'flex';
+            } else {
+                 gameState = 'map';
+                 combatMenu.style.display = 'none';
+                 playerHUD.style.display = 'none';
+                 enemyHUD.style.display = 'none';
+                 battleLog.style.display = 'none';
+            }
+        }, 1500);
+    }
+    
+    // --- Player Movement & Interaction ---
+    function handleMovement() {
+        let newX = player.x;
+        let newY = player.y;
+
+        if (keys['ArrowUp']) newY--;
+        if (keys['ArrowDown']) newY++;
+        if (keys['ArrowLeft']) newX--;
+        if (keys['ArrowRight']) newX++;
+        
+        // Check for collision
+        if (mapData[newY] && mapData[newY][newX] !== 3) {
+            player.x = newX;
+            player.y = newY;
+            
+            // Check for random encounter
+            if (mapData[player.y][player.x] === 2) {
+                if (Math.random() < 0.05) { // 5% chance
+                    startCombat();
+                }
+            }
+        }
+    }
+    
+    function handleInteraction() {
+        for (const npc of npcs) {
+            const dx = Math.abs(player.x - npc.x);
+            const dy = Math.abs(player.y - npc.y);
+            if (dx + dy <= 1) {
+                showDialogue(npc.dialogue);
+                return; // Stop after first interaction
+            }
+        }
+    }
+
+    // --- Game Loop ---
+    let lastMoveTime = 0;
+    const moveCooldown = 150; // ms
+
+    function gameLoop(timestamp) {
+        if (gameState !== 'gameover') {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+            if (gameState === 'map') {
+                if (timestamp - lastMoveTime > moveCooldown) {
+                    handleMovement();
+                    lastMoveTime = timestamp;
+                }
+            }
+            
+            if (gameState === 'combat') {
+                // Black background for combat
+                ctx.fillStyle = 'black';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                // Draw sprites
+                ctx.drawImage(assets.player, 150, 300, 128, 128);
+                ctx.drawImage(assets.enemy, 500, 150, 128, 128);
+            } else {
+                drawMap();
+                drawObjects();
+            }
+            requestAnimationFrame(gameLoop);
+        }
+    }
+
+    // --- Input Handling ---
+    window.addEventListener('keydown', (e) => {
+        if (gameState === 'map') {
+            keys[e.key] = true;
+            if (e.key === 'Enter') {
+                handleInteraction();
+            }
+        } else if (gameState === 'dialogue') {
+            if (e.key === 'Enter') {
+                advanceDialogue();
+            }
+        } else if (gameState === 'combat' && combatState.turn === 'player') {
+            if (e.key === 'ArrowUp') {
+                combatState.menuIndex = Math.max(0, combatState.menuIndex - 1);
+                updateCombatUI();
+            }
+            if (e.key === 'ArrowDown') {
+                combatState.menuIndex = Math.min(combatState.options.length - 1, combatState.menuIndex + 1);
+                updateCombatUI();
+            }
+            if (e.key === 'Enter') {
+                playerTurn(combatState.options[combatState.menuIndex]);
+            }
+        }
+    });
+
+    window.addEventListener('keyup', (e) => {
+        keys[e.key] = false;
+    });
+
+    // --- Initialization ---
+    function init() {
+        requestAnimationFrame(gameLoop);
+    }
+    
+    loadAssets();
+    </script>
+
+</body>
+</html>
